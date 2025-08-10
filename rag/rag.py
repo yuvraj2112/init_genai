@@ -9,6 +9,8 @@ import os
 # Keep this as none to see the context creation in response
 api_key = os.environ.get('GEMINI_API_KEY', None)
 
+# Loads full docs, embeds, and queries without chunking
+
 # Step 1: Load your files (txt for now)
 documents = SimpleDirectoryReader("./tmp").load_data()
 
@@ -34,6 +36,7 @@ Settings.llm = Gemini(api_key=api_key) if api_key else None
 query_engine = index.as_query_engine()
 
 # Step 4: Create context based on index response, send to LLM
+# Works, but not efficient — passes entire text to the LLM
 response = query_engine.query("What is milk?")
 print(response)
 
