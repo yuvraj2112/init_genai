@@ -22,6 +22,7 @@ vector_store = QdrantVectorStore(client=qdrant, collection_name="rag_docs_chunk"
 
 storage_context = StorageContext.from_defaults(vector_store=vector_store)
 
+# Added Step vs rag.py: Create smaller chunks from the documents
 parser = SimpleNodeParser.from_defaults(chunk_size=200, chunk_overlap=50)
 nodes = parser.get_nodes_from_documents(documents)
 
